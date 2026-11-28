@@ -1,0 +1,16 @@
+# Build & package artifacts
+*.plasmoid
+*.plasmoid.sha256
+
+# Gettext backups
+translate/*.po~
+translate/*.mo
+
+# IDE / editor files
+.idea/
+.vscode/
+*.swp
+*~
+
+# OS metadata
+.DS_Store
