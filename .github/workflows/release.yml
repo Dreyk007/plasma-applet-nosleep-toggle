@@ -1,27 +1,97 @@
-name: Build and Release Plasmoid
+name: Validate and Release Plasmoid
 
 on:
   push:
+    branches:
+      - 'main'
     tags:
       - 'v*'
+  pull_request:
+    branches:
+      - 'main'
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
-  release:
-    name: Package and Publish .plasmoid
+  validate:
+    name: Validate Plasmoid
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Validate metadata.json
+      - name: Validate shell scripts
+        run: |
+          test -x install.sh && test -x uninstall.sh && test -x translate/update.sh
+          shellcheck install.sh uninstall.sh translate/update.sh
+          bash -n install.sh uninstall.sh translate/update.sh
+
+      - name: Validate translations
+        run: |
+          command -v msgfmt >/dev/null 2>&1 || (sudo apt-get update && sudo apt-get install -y gettext)
+          shopt -s nullglob
+          for po_file in translate/*.po; do
+            echo "Checking ${po_file}..."
+            msgfmt --check --statistics -o /dev/null "${po_file}"
+          done
+          shopt -u nullglob
+
+      - name: Validate metadata.json and KConfigXT XML
         run: |
           jq empty metadata.json
+          jq -e '.KPlugin.Id and .KPlugin.Version' metadata.json >/dev/null
           VERSION=$(jq -r '.KPlugin.Version' metadata.json)
           echo "Detected version in metadata.json: ${VERSION}"
+          python3 -c "import xml.etree.ElementTree as ET; ET.parse('contents/config/main.xml')"
+          if [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
+            EXPECTED_TAG="v${VERSION}"
+            if [[ "${GITHUB_REF_NAME}" != "${EXPECTED_TAG}" ]]; then
+              echo "::error::Tag ${GITHUB_REF_NAME} does not match metadata.json version ${EXPECTED_TAG}"
+              exit 1
+            fi
+          fi
+
+      - name: Verify .plasmoid archive structure
+        run: |
+          TMP_DIR=$(mktemp -d)
+          trap 'rm -rf "${TMP_DIR}"' EXIT
+          VERSION=$(jq -r '.KPlugin.Version' metadata.json)
+          ARCHIVE="${TMP_DIR}/nosleep-toggle-v${VERSION}.plasmoid"
+          zip -r "${ARCHIVE}" metadata.json contents/ LICENSE README.md
+          ENTRIES=$(unzip -Z1 "${ARCHIVE}")
+          for req in \
+            "metadata.json" \
+            "contents/ui/main.qml" \
+            "contents/ui/configGeneral.qml" \
+            "contents/config/config.qml" \
+            "contents/config/main.xml" \
+            "contents/locale/ru/LC_MESSAGES/plasma_applet_org.kde.plasma.nosleeptoggle.mo"; do
+            if ! grep -Fxq "${req}" <<< "${ENTRIES}"; then
+              echo "::error::Missing required file in .plasmoid archive: ${req}"
+              exit 1
+            fi
+          done
+          if grep -Eq '^(\.git/|\.github/|translate/|install\.sh$|uninstall\.sh$)' <<< "${ENTRIES}"; then
+            echo "::error::Archive contains repository-only files"
+            exit 1
+          fi
+
+  release:
+    name: Package and Publish .plasmoid
+    needs: validate
+    if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set package name from metadata.json
+        run: |
+          VERSION=$(jq -r '.KPlugin.Version' metadata.json)
           echo "PACKAGE_NAME=nosleep-toggle-v${VERSION}.plasmoid" >> "$GITHUB_ENV"
 
       - name: Build .plasmoid package
