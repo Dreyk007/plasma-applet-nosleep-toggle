@@ -19,6 +19,18 @@ for extra_file in LICENSE README.md; do
     fi
 done
 
+if command -v msgfmt >/dev/null 2>&1 && [[ -d "${SCRIPT_DIR}/translate" ]]; then
+    DOMAIN="plasma_applet_${APPLET_ID}"
+    shopt -s nullglob
+    for po_file in "${SCRIPT_DIR}/translate/"*.po; do
+        lang="$(basename "${po_file}" .po)"
+        mo_dir="${STAGE_DIR}/contents/locale/${lang}/LC_MESSAGES"
+        mkdir -p "${mo_dir}"
+        msgfmt --check -o "${mo_dir}/${DOMAIN}.mo" "${po_file}"
+    done
+    shopt -u nullglob
+fi
+
 echo "Clearing Plasma QML cache..."
 rm -rf "${HOME}/.cache/plasmashell/qmlcache/"* 2>/dev/null || true
 

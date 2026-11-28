@@ -1,0 +1,243 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the org.kde.plasma.nosleeptoggle package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: org.kde.plasma.nosleeptoggle 1.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-28 08:56+0200\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+
+#: contents/config/config.qml:9
+msgid "General"
+msgstr ""
+
+#: contents/ui/configGeneral.qml:26 contents/ui/main.qml:48
+#: contents/ui/main.qml:298
+msgid "%1h %2m"
+msgstr ""
+
+#: contents/ui/configGeneral.qml:29 contents/ui/main.qml:301
+msgid "1 hour"
+msgid_plural "%1 hours"
+msgstr[0] ""
+msgstr[1] ""
+
+#: contents/ui/configGeneral.qml:31 contents/ui/main.qml:53
+#: contents/ui/main.qml:303
+msgid "%1 min"
+msgstr ""
+
+#: contents/ui/configGeneral.qml:36
+msgid "%1 (hidden — falls back to indefinite)"
+msgstr ""
+
+#: contents/ui/configGeneral.qml:38
+msgid "%1 (%2)"
+msgstr ""
+
+#: contents/ui/configGeneral.qml:43
+msgid "Preset 1"
+msgstr ""
+
+#: contents/ui/configGeneral.qml:46
+msgid "Preset 2"
+msgstr ""
+
+#: contents/ui/configGeneral.qml:49
+msgid "Preset 3"
+msgstr ""
+
+#: contents/ui/configGeneral.qml:51
+msgid "Inhibit indefinitely"
+msgstr ""
+
+#: contents/ui/configGeneral.qml:57
+msgid "Status check interval (seconds):"
+msgstr ""
+
+#: contents/ui/configGeneral.qml:65
+msgid "System Tray:"
+msgstr ""
+
+#: contents/ui/configGeneral.qml:66
+msgid "Hide icon when sleep is allowed"
+msgstr ""
+
+#: contents/ui/configGeneral.qml:71
+msgid "Additional inhibition:"
+msgstr ""
+
+#: contents/ui/configGeneral.qml:72
+msgid "Also inhibit screen blanking / screensaver"
+msgstr ""
+
+#: contents/ui/configGeneral.qml:77
+msgid "Also inhibit notifications / Do Not Disturb"
+msgstr ""
+
+#: contents/ui/configGeneral.qml:85
+msgid ""
+"Additional inhibition flags take effect the next time sleep inhibition is "
+"activated."
+msgstr ""
+
+#: contents/ui/configGeneral.qml:90
+msgid "Timer presets (minutes)"
+msgstr ""
+
+#: contents/ui/configGeneral.qml:95
+msgid "Preset 1:"
+msgstr ""
+
+#: contents/ui/configGeneral.qml:104
+msgid "Preset 2:"
+msgstr ""
+
+#: contents/ui/configGeneral.qml:113
+msgid "Preset 3:"
+msgstr ""
+
+#: contents/ui/configGeneral.qml:125
+msgid "Set a preset to 0 to hide it from the menu and popup."
+msgstr ""
+
+#: contents/ui/configGeneral.qml:130
+msgid "Left-click action:"
+msgstr ""
+
+#: contents/ui/main.qml:42
+msgid "< 1 min"
+msgstr ""
+
+#: contents/ui/main.qml:51
+msgid "%1h"
+msgstr ""
+
+#: contents/ui/main.qml:122
+msgid "Sleep: Error"
+msgstr ""
+
+#: contents/ui/main.qml:125
+msgid "Sleep: LOCKED — %1 left"
+msgstr ""
+
+#: contents/ui/main.qml:127 contents/ui/main.qml:462
+msgid "Sleep: LOCKED"
+msgstr ""
+
+#: contents/ui/main.qml:127
+msgid "Sleep: Allowed (Auto)"
+msgstr ""
+
+#: contents/ui/main.qml:137
+msgid "Temporary lock until %1 (%2 remaining)."
+msgstr ""
+
+#: contents/ui/main.qml:139
+msgid "kde-inhibit (%1) is active (PC won't sleep)."
+msgstr ""
+
+#: contents/ui/main.qml:142
+msgid "Screen turns off by standard timeout."
+msgstr ""
+
+#: contents/ui/main.qml:144
+msgid "Left click — allow sleep."
+msgstr ""
+
+#: contents/ui/main.qml:148
+msgid ""
+"Standard power management mode.\n"
+"Left click — block sleep for %1.\n"
+"Right click — timed presets."
+msgstr ""
+
+#: contents/ui/main.qml:150
+msgid ""
+"Standard power management mode.\n"
+"Left click — block sleep indefinitely.\n"
+"Right click — timed presets."
+msgstr ""
+
+#: contents/ui/main.qml:162
+msgid "Allow Sleep (%1 left)"
+msgstr ""
+
+#: contents/ui/main.qml:163 contents/ui/main.qml:499
+msgid "Allow Sleep"
+msgstr ""
+
+#: contents/ui/main.qml:170
+msgid "Inhibit Indefinitely"
+msgstr ""
+
+#: contents/ui/main.qml:218
+msgid "kde-inhibit not found (install kde-cli-tools)"
+msgstr ""
+
+#: contents/ui/main.qml:220
+msgid "Failed to start %1"
+msgstr ""
+
+#: contents/ui/main.qml:222
+msgid "Failed to stop %1"
+msgstr ""
+
+#: contents/ui/main.qml:229
+msgid "Command failed with exit code %1"
+msgstr ""
+
+#: contents/ui/main.qml:283
+msgid "Inhibit for %1h %2m"
+msgstr ""
+
+#: contents/ui/main.qml:286
+msgid "Inhibit for 1 hour"
+msgid_plural "Inhibit for %1 hours"
+msgstr[0] ""
+msgstr[1] ""
+
+#: contents/ui/main.qml:288
+msgid "Inhibit for 1 minute"
+msgid_plural "Inhibit for %1 minutes"
+msgstr[0] ""
+msgstr[1] ""
+
+#: contents/ui/main.qml:461
+msgid "Sleep: LOCKED (%1 left)"
+msgstr ""
+
+#: contents/ui/main.qml:462
+msgid "Sleep: Allowed"
+msgstr ""
+
+#: contents/ui/main.qml:472
+msgid "Temporary lock until %1"
+msgstr ""
+
+#: contents/ui/main.qml:474
+msgid "Indefinite sleep inhibition"
+msgstr ""
+
+#: contents/ui/main.qml:475
+msgid "Standard power management mode"
+msgstr ""
+
+#: contents/ui/main.qml:499
+msgid "Block Sleep (Indefinitely)"
+msgstr ""
+
+#: contents/ui/main.qml:508
+msgid "Block sleep for:"
+msgstr ""

@@ -1,0 +1,256 @@
+# Russian translation for No-Sleep Toggle (org.kde.plasma.nosleeptoggle)
+# Copyright (C) 2026 Dreyk
+# This file is distributed under the same license as the org.kde.plasma.nosleeptoggle package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: org.kde.plasma.nosleeptoggle 1.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-28 08:50+0200\n"
+"PO-Revision-Date: 2026-11-28 08:50+0200\n"
+"Last-Translator: Dreyk\n"
+"Language-Team: Russian\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
+
+#: contents/config/config.qml:9
+msgid "General"
+msgstr "Общие"
+
+#: contents/ui/configGeneral.qml:26
+#: contents/ui/main.qml:48
+#: contents/ui/main.qml:298
+msgid "%1h %2m"
+msgstr "%1 ч %2 мин"
+
+#: contents/ui/configGeneral.qml:29
+#: contents/ui/main.qml:301
+msgid "1 hour"
+msgid_plural "%1 hours"
+msgstr[0] "%1 час"
+msgstr[1] "%1 часа"
+msgstr[2] "%1 часов"
+
+#: contents/ui/configGeneral.qml:31
+#: contents/ui/main.qml:53
+#: contents/ui/main.qml:303
+msgid "%1 min"
+msgstr "%1 мин"
+
+#: contents/ui/configGeneral.qml:36
+msgid "%1 (hidden — falls back to indefinite)"
+msgstr "%1 (скрыт — будет бессрочная)"
+
+#: contents/ui/configGeneral.qml:38
+msgid "%1 (%2)"
+msgstr "%1 (%2)"
+
+#: contents/ui/configGeneral.qml:43
+msgid "Preset 1"
+msgstr "Пресет 1"
+
+#: contents/ui/configGeneral.qml:46
+msgid "Preset 2"
+msgstr "Пресет 2"
+
+#: contents/ui/configGeneral.qml:49
+msgid "Preset 3"
+msgstr "Пресет 3"
+
+#: contents/ui/configGeneral.qml:51
+msgid "Inhibit indefinitely"
+msgstr "Блокировать бессрочно"
+
+#: contents/ui/configGeneral.qml:57
+msgid "Status check interval (seconds):"
+msgstr "Интервал проверки статуса (сек.):"
+
+#: contents/ui/configGeneral.qml:65
+msgid "System Tray:"
+msgstr "Системный лоток:"
+
+#: contents/ui/configGeneral.qml:66
+msgid "Hide icon when sleep is allowed"
+msgstr "Скрывать значок, когда сон разрешён"
+
+#: contents/ui/configGeneral.qml:71
+msgid "Additional inhibition:"
+msgstr "Дополнительная блокировка:"
+
+#: contents/ui/configGeneral.qml:72
+msgid "Also inhibit screen blanking / screensaver"
+msgstr "Также блокировать отключение экрана и заставку"
+
+#: contents/ui/configGeneral.qml:77
+msgid "Also inhibit notifications / Do Not Disturb"
+msgstr "Также отключать уведомления («Не беспокоить»)"
+
+#: contents/ui/configGeneral.qml:85
+msgid ""
+"Additional inhibition flags take effect the next time sleep inhibition is "
+"activated."
+msgstr ""
+"Дополнительные параметры вступят в силу при следующем включении блокировки сна."
+
+#: contents/ui/configGeneral.qml:90
+msgid "Timer presets (minutes)"
+msgstr "Таймерные пресеты (минуты)"
+
+#: contents/ui/configGeneral.qml:95
+msgid "Preset 1:"
+msgstr "Пресет 1:"
+
+#: contents/ui/configGeneral.qml:104
+msgid "Preset 2:"
+msgstr "Пресет 2:"
+
+#: contents/ui/configGeneral.qml:113
+msgid "Preset 3:"
+msgstr "Пресет 3:"
+
+#: contents/ui/configGeneral.qml:125
+msgid "Set a preset to 0 to hide it from the menu and popup."
+msgstr "Укажите 0, чтобы скрыть пресет из меню и всплывающего окна."
+
+#: contents/ui/configGeneral.qml:130
+msgid "Left-click action:"
+msgstr "Действие по левому клику:"
+
+#: contents/ui/main.qml:42
+msgid "< 1 min"
+msgstr "< 1 мин"
+
+#: contents/ui/main.qml:51
+msgid "%1h"
+msgstr "%1 ч"
+
+#: contents/ui/main.qml:122
+msgid "Sleep: Error"
+msgstr "Сон: ошибка"
+
+#: contents/ui/main.qml:125
+msgid "Sleep: LOCKED — %1 left"
+msgstr "Сон заблокирован — осталось %1"
+
+#: contents/ui/main.qml:127
+#: contents/ui/main.qml:462
+msgid "Sleep: LOCKED"
+msgstr "Сон заблокирован"
+
+#: contents/ui/main.qml:127
+msgid "Sleep: Allowed (Auto)"
+msgstr "Сон разрешён (авто)"
+
+#: contents/ui/main.qml:137
+msgid "Temporary lock until %1 (%2 remaining)."
+msgstr "Временная блокировка до %1 (осталось %2)."
+
+#: contents/ui/main.qml:139
+msgid "kde-inhibit (%1) is active (PC won't sleep)."
+msgstr "kde-inhibit (%1) активен (ПК не уснёт)."
+
+#: contents/ui/main.qml:142
+msgid "Screen turns off by standard timeout."
+msgstr "Экран отключается по стандартному таймеру."
+
+#: contents/ui/main.qml:144
+msgid "Left click — allow sleep."
+msgstr "ЛКМ — разрешить сон."
+
+#: contents/ui/main.qml:148
+msgid ""
+"Standard power management mode.\n"
+"Left click — block sleep for %1.\n"
+"Right click — timed presets."
+msgstr ""
+"Стандартный режим энергосбережения.\n"
+"ЛКМ — заблокировать сон на %1.\n"
+"ПКМ — таймерные пресеты."
+
+#: contents/ui/main.qml:150
+msgid ""
+"Standard power management mode.\n"
+"Left click — block sleep indefinitely.\n"
+"Right click — timed presets."
+msgstr ""
+"Стандартный режим энергосбережения.\n"
+"ЛКМ — заблокировать сон бессрочно.\n"
+"ПКМ — таймерные пресеты."
+
+#: contents/ui/main.qml:162
+msgid "Allow Sleep (%1 left)"
+msgstr "Разрешить сон (осталось %1)"
+
+#: contents/ui/main.qml:163
+#: contents/ui/main.qml:499
+msgid "Allow Sleep"
+msgstr "Разрешить сон"
+
+#: contents/ui/main.qml:170
+msgid "Inhibit Indefinitely"
+msgstr "Заблокировать бессрочно"
+
+#: contents/ui/main.qml:218
+msgid "kde-inhibit not found (install kde-cli-tools)"
+msgstr "kde-inhibit не найден (установите kde-cli-tools)"
+
+#: contents/ui/main.qml:220
+msgid "Failed to start %1"
+msgstr "Не удалось запустить %1"
+
+#: contents/ui/main.qml:222
+msgid "Failed to stop %1"
+msgstr "Не удалось остановить %1"
+
+#: contents/ui/main.qml:229
+msgid "Command failed with exit code %1"
+msgstr "Команда завершилась с кодом %1"
+
+#: contents/ui/main.qml:283
+msgid "Inhibit for %1h %2m"
+msgstr "Заблокировать на %1 ч %2 мин"
+
+#: contents/ui/main.qml:286
+msgid "Inhibit for 1 hour"
+msgid_plural "Inhibit for %1 hours"
+msgstr[0] "Заблокировать на %1 час"
+msgstr[1] "Заблокировать на %1 часа"
+msgstr[2] "Заблокировать на %1 часов"
+
+#: contents/ui/main.qml:288
+msgid "Inhibit for 1 minute"
+msgid_plural "Inhibit for %1 minutes"
+msgstr[0] "Заблокировать на %1 минуту"
+msgstr[1] "Заблокировать на %1 минуты"
+msgstr[2] "Заблокировать на %1 минут"
+
+#: contents/ui/main.qml:461
+msgid "Sleep: LOCKED (%1 left)"
+msgstr "Сон заблокирован (осталось %1)"
+
+#: contents/ui/main.qml:462
+msgid "Sleep: Allowed"
+msgstr "Сон разрешён"
+
+#: contents/ui/main.qml:472
+msgid "Temporary lock until %1"
+msgstr "Временная блокировка до %1"
+
+#: contents/ui/main.qml:474
+msgid "Indefinite sleep inhibition"
+msgstr "Бессрочная блокировка сна"
+
+#: contents/ui/main.qml:475
+msgid "Standard power management mode"
+msgstr "Стандартный режим энергосбережения"
+
+#: contents/ui/main.qml:499
+msgid "Block Sleep (Indefinitely)"
+msgstr "Заблокировать сон (бессрочно)"
+
+#: contents/ui/main.qml:508
+msgid "Block sleep for:"
+msgstr "Заблокировать сон на:"

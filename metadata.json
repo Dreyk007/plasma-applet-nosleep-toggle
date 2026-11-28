@@ -7,11 +7,13 @@
         ],
         "Category": "System Information",
         "Description": "Inhibits system sleep using kde-inhibit while keeping screen DPMS timeout active.",
+        "Description[ru]": "Блокирует автоматический переход системы в спящий режим через kde-inhibit, сохраняя стандартное отключение экрана.",
         "EnabledByDefault": true,
         "Icon": "system-suspend-inhibited",
         "Id": "org.kde.plasma.nosleeptoggle",
         "License": "GPL-3.0-or-later",
         "Name": "No-Sleep Toggle",
+        "Name[ru]": "Блокировка сна",
         "Version": "1.0.0",
         "Website": "https://github.com/Dreyk007/plasma-applet-nosleep-toggle"
     },
