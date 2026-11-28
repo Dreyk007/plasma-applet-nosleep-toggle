@@ -13,7 +13,9 @@ This applet uses `kde-inhibit --power` to block **only** system sleep, leaving s
 * **Native System Tray Integration:** Lives directly inside the KDE Plasma 6 System Tray using native Breeze inhibition icons (`system-suspend-inhibited` / `system-suspend-uninhibited`).
 * **Unobtrusive Visual State:** Dimmed icon when sleep is allowed (`Auto`); full brightness with a red slash when sleep is locked.
 * **Screen-Friendly Inhibition:** Blocks system sleep while keeping normal screen turn-off timeouts working.
-* **One-Click Toggle:** Left-click the tray icon to toggle sleep inhibition on or off.
+* **One-Click Toggle:** Left-click the tray icon to toggle sleep inhibition on or off immediately (configurable in settings: indefinite by default, or any of the configured presets).
+* **Timed Inhibition Presets:** Right-click the icon (or use the expanded popup from the hidden tray list) to block sleep for configurable durations (default **30 min**, **1 hour**, **4 hours**, or **Indefinitely**; set any preset to `0` in settings to hide it), with remaining time shown on the icon progress bar and in the tooltip (persists across `plasmashell` restarts).
+* **Configurable Behavior:** Customize the status polling interval, hide the icon when inactive (`PassiveStatus`), and optionally enable `--screenSaver` or `--notifications` flags in `kde-inhibit`.
 * **Clean Process Management:** Uses a transient `systemd-run --user` service (`kde-nosleep-toggle.service`) — no PID files or orphaned background processes.
 
 ## Requirements
@@ -26,12 +28,11 @@ This applet uses `kde-inhibit --power` to block **only** system sleep, leaving s
 
 1. Clone this repository:
    ```bash
-   git clone [https://github.com/YOUR_USERNAME/plasma-applet-nosleep-toggle.git](https://github.com/YOUR_USERNAME/plasma-applet-nosleep-toggle.git)
+   git clone https://github.com/Dreyk007/plasma-applet-nosleep-toggle.git
    cd plasma-applet-nosleep-toggle
    ```
 2. Run the installation script:
    ```bash
-   chmod +x install.sh uninstall.sh
    ./install.sh
    ```
 3. To keep the icon always visible in the tray: right-click the **System Tray** arrow → **Configure System Tray... → Entries**, find **No-Sleep Toggle**, and set it to **Always shown**.
@@ -47,8 +48,17 @@ Run the included uninstall script:
 
 To package the applet into a distributable `.plasmoid` archive:
 ```bash
-zip -r nosleep-toggle-v1.0.0.plasmoid metadata.json contents/ LICENSE README.md
+zip -r nosleep-toggle-v1.1.1.plasmoid metadata.json contents/ LICENSE README.md
 ```
+
+## Translations
+
+The applet uses KDE Gettext (`i18n` / `i18np`) with compiled `.mo` catalogs under `contents/locale/`. Currently available languages: **English**, **Russian (`ru`)**.
+
+To add or update a translation:
+1. Copy `translate/template.pot` to `translate/<lang>.po` (e.g. `de.po`) and translate the strings.
+2. Optionally add localized `"Name[<lang>]"` and `"Description[<lang>]"` entries in `metadata.json`.
+3. Run `./translate/update.sh --extract` (requires `gettext` and `jq`) to merge updates and compile `contents/locale/<lang>/LC_MESSAGES/plasma_applet_org.kde.plasma.nosleeptoggle.mo`.
 
 ## License
 
