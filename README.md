@@ -49,7 +49,7 @@ Run the included uninstall script:
 
 To package the applet into a distributable `.plasmoid` archive:
 ```bash
-zip -r nosleep-toggle-v1.1.1.plasmoid metadata.json contents/ LICENSE README.md
+zip -r nosleep-toggle-v1.1.2.plasmoid metadata.json contents/ LICENSE README.md
 ```
 
 ## Translations

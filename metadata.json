@@ -14,7 +14,7 @@
         "License": "GPL-3.0-or-later",
         "Name": "No-Sleep Toggle",
         "Name[ru]": "Блокировка сна",
-        "Version": "1.1.1",
+        "Version": "1.1.2",
         "Website": "https://github.com/Dreyk007/plasma-applet-nosleep-toggle"
     },
     "KPackageStructure": "Plasma/Applet",
