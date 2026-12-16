@@ -15,6 +15,7 @@ This applet uses `kde-inhibit --power` to block **only** system sleep, leaving s
 * **Screen-Friendly Inhibition:** Blocks system sleep while keeping normal screen turn-off timeouts working.
 * **One-Click Toggle:** Left-click the tray icon to toggle sleep inhibition on or off immediately (configurable in settings: indefinite by default, or any of the configured presets).
 * **Timed Inhibition Presets:** Right-click the icon (or use the expanded popup from the hidden tray list) to block sleep for configurable durations (default **30 min**, **1 hour**, **4 hours**, or **Indefinitely**; set any preset to `0` in settings to hide it), with remaining time shown on the icon progress bar and in the tooltip (persists across `plasmashell` restarts).
+* **Quick Display Off:** Right-click the icon (or use the popup) and select **Turn Off Display** to blank the monitor immediately just like the standard DPMS timeout — moving the mouse or pressing a key wakes it back up.
 * **Configurable Behavior:** Customize the status polling interval, hide the icon when inactive (`PassiveStatus`), and optionally enable `--screenSaver` or `--notifications` flags in `kde-inhibit`.
 * **Clean Process Management:** Uses a transient `systemd-run --user` service (`kde-nosleep-toggle.service`) — no PID files or orphaned background processes.
 

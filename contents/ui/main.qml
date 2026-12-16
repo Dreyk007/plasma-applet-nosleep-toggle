@@ -105,6 +105,20 @@ PlasmoidItem {
         + "printf 'ERROR:STOP_FAILED\\n'; exit 1; fi; "
         + "else printf 'INACTIVE|0|0\\n'; fi"
 
+    readonly property string screenOffCmd: "if command -v busctl >/dev/null 2>&1"
+        + " && busctl --user status org.kde.Solid.PowerManagement >/dev/null 2>&1"
+        + " && busctl --user call org.kde.kglobalaccel /component/org_kde_powerdevil"
+        + " org.kde.kglobalaccel.Component shortcutNames 2>/dev/null | grep -Fq '\"Turn Off Screen\"'"
+        + " && busctl --user call org.kde.kglobalaccel /component/org_kde_powerdevil"
+        + " org.kde.kglobalaccel.Component invokeShortcut s 'Turn Off Screen' >/dev/null 2>&1; then "
+        + "printf 'SCREEN_OFF\\n'; "
+        + "elif [ \"${XDG_SESSION_TYPE:-}\" = \"wayland\" ] || [ -n \"${WAYLAND_DISPLAY:-}\" ]; then "
+        + "if command -v kscreen-doctor >/dev/null 2>&1 && kscreen-doctor --dpms off >/dev/null; then "
+        + "printf 'SCREEN_OFF\\n'; else printf 'ERROR:SCREEN_OFF_FAILED\\n'; exit 1; fi; "
+        + "elif [ -n \"${DISPLAY:-}\" ] && command -v xset >/dev/null 2>&1 && xset dpms force off >/dev/null; then "
+        + "printf 'SCREEN_OFF\\n'; "
+        + "else printf 'ERROR:SCREEN_OFF_FAILED\\n'; exit 1; fi"
+
     Plasmoid.status: Plasmoid.configuration.hideWhenInactive
         ? (root.isInhibited ? PlasmaCore.Types.ActiveStatus : PlasmaCore.Types.PassiveStatus)
         : PlasmaCore.Types.ActiveStatus
@@ -192,6 +206,14 @@ PlasmoidItem {
             visible: Plasmoid.configuration.preset3Minutes > 0
             enabled: !root.isBusy
             onTriggered: root.startInhibit(Plasmoid.configuration.preset3Minutes * 60)
+        },
+        PlasmaCore.Action {
+            isSeparator: true
+        },
+        PlasmaCore.Action {
+            text: i18n("Turn Off Display")
+            icon.name: "preferences-desktop-screensaver"
+            onTriggered: root.turnOffDisplay()
         }
     ]
 
@@ -206,6 +228,19 @@ PlasmoidItem {
             var out = (data["stdout"] || "").trim()
             var err = (data["stderr"] || "").trim()
             var exitCode = (data["exit code"] !== undefined) ? data["exit code"] : 0
+
+            if (sourceName === root.screenOffCmd) {
+                var screenOffErr = i18n("Failed to turn off display")
+                if (out === "SCREEN_OFF") {
+                    if (root.lastError === screenOffErr) {
+                        root.lastError = ""
+                    }
+                } else if (out.indexOf("ERROR:") === 0 || exitCode !== 0) {
+                    root.lastError = screenOffErr
+                }
+                return
+            }
+
             var isAction = (sourceName === root.pendingActionSource)
 
             if (!isAction && root.isBusy) {
@@ -271,6 +306,13 @@ PlasmoidItem {
         running: root.isTimed
         repeat: true
         onTriggered: root.nowTimestamp = Math.floor(Date.now() / 1000)
+    }
+
+    Timer {
+        id: screenOffTimer
+        interval: 600
+        repeat: false
+        onTriggered: executable.connectSource(root.screenOffCmd)
     }
 
     function formatPresetLong(minutes) {
@@ -355,6 +397,10 @@ PlasmoidItem {
             return
         }
         executable.connectSource(root.checkCmd)
+    }
+
+    function turnOffDisplay() {
+        screenOffTimer.restart()
     }
 
     compactRepresentation: Item {
@@ -538,6 +584,21 @@ PlasmoidItem {
                     icon.name: "chronometer"
                     text: root.formatPresetShort(Plasmoid.configuration.preset3Minutes)
                     onClicked: root.startInhibit(Plasmoid.configuration.preset3Minutes * 60)
+                }
+            }
+
+            Kirigami.Separator {
+                Layout.fillWidth: true
+                Layout.topMargin: Kirigami.Units.smallSpacing
+            }
+
+            PlasmaComponents3.Button {
+                Layout.fillWidth: true
+                icon.name: "preferences-desktop-screensaver"
+                text: i18n("Turn Off Display")
+                onClicked: {
+                    root.expanded = false
+                    root.turnOffDisplay()
                 }
             }
         }
